@@ -40,5 +40,10 @@ TestResults/
 # Compiled installer output (built by the build step)
 KelvinSetup.exe
 
+# local debug artifacts from GitHub API queries
+release*.json
+runs*.json
+workflows.json
+run-*/
 # Dotnet temp SDK downloads
 $TEMP/
