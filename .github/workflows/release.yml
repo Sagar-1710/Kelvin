@@ -28,7 +28,12 @@ jobs:
         run: dotnet build --configuration Release --no-restore
 
       - name: Publish
-        run: dotnet publish --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -o publish --no-build
+        run: |
+          $out = 'publish-output'
+          dotnet publish --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -o $out
+          Remove-Item -Path $out -Recurse -Force
+          New-Item -Path $out -ItemType Directory -Force | Out-Null
+          dotnet publish --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -o $out
 
       - name: Zip publish
         run: powershell -Command "Compress-Archive -Path publish/* -DestinationPath Kelvin.zip -Force"
