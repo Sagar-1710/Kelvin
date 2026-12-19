@@ -59,7 +59,7 @@ Releases are at https://github.com/Sagar-1710/Kelvin/releases
 
 Windows SmartScreen may show an "unknown publisher" warning because the app is not code-signed. If that happens, click **More info**, then click **Run anyway**.
 
-This app is made for Alienware laptops. Fan control is used at your own risk. Behavior can differ on other models.
+This app is made for Alienware laptops and Dell G series laptops. It does not work on all Dell laptops. Fan control is used at your own risk. Behavior can differ on other models.
 
 Run the app as administrator. Hardware access needs it.
 
