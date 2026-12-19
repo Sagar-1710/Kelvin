@@ -1,0 +1,43 @@
+# Build results
+[Dd]ebug/
+[Rr]elease/
+[xX]64/
+bin/
+obj/
+artifacts/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+
+# Visual Studio
+*.vs/
+ipch/
+
+# JetBrains Rider
+.idea/
+*.sln.DotSettings.user
+
+# NuGet packages
+*.nupkg
+
+# Logs and temp files
+*.log
+*.tmp
+*.temp
+Temp/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test output
+TestResults/
+
+# Compiled installer output (built by the build step)
+KelvinSetup.exe
+
+# Dotnet temp SDK downloads
+$TEMP/

@@ -1,0 +1,81 @@
+<UserControl x:Class="Kelvin.UI.Views.LogView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctrl="clr-namespace:Kelvin.UI.Controls"
+             Background="Transparent">
+    <Grid Margin="24,18,24,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <ctrl:SpacedText Text="LOG" Style="{StaticResource LabelPrimary}" VerticalAlignment="Center" />
+            <Button x:Name="OpenFolderButton" Content="OPEN LOG FOLDER" Style="{StaticResource KelvinButton}"
+                    HorizontalAlignment="Right" Padding="12,6" FontSize="10" Click="OpenFolder_Click" />
+        </Grid>
+
+        <Border Grid.Row="1" Margin="0,14,0,0" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="0,0,0,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="92" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ctrl:SpacedText x:Name="TimeHeader" Grid.Column="0" Text="TIME" Style="{StaticResource Label}" FontSize="9.2" LetterSpacing="1.2" />
+                <ctrl:SpacedText x:Name="CpuTempHeader" Grid.Column="1" Text="CPU °C" Style="{StaticResource Label}" FontSize="9.2" LetterSpacing="1.2" HorizontalAlignment="Center" />
+                <ctrl:SpacedText x:Name="GpuTempHeader" Grid.Column="2" Text="GPU °C" Style="{StaticResource Label}" FontSize="9.2" LetterSpacing="1.2" HorizontalAlignment="Center" />
+                <ctrl:SpacedText x:Name="CpuRpmHeader" Grid.Column="3" Text="CPU RPM" Style="{StaticResource Label}" FontSize="9.2" LetterSpacing="1.2" HorizontalAlignment="Center" />
+                <ctrl:SpacedText x:Name="GpuRpmHeader" Grid.Column="4" Text="GPU RPM" Style="{StaticResource Label}" FontSize="9.2" LetterSpacing="1.2" HorizontalAlignment="Center" />
+                <ctrl:SpacedText x:Name="CpuDutyHeader" Grid.Column="5" Text="CPU %" Style="{StaticResource Label}" FontSize="9.2" LetterSpacing="1.2" HorizontalAlignment="Center" />
+                <ctrl:SpacedText x:Name="GpuDutyHeader" Grid.Column="6" Text="GPU %" Style="{StaticResource Label}" FontSize="9.2" LetterSpacing="1.2" HorizontalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                      Focusable="False" Padding="0,0,6,0">
+            <Grid>
+                <ItemsControl x:Name="RowsControl" Focusable="False">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1">
+                                <Grid Height="27">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="92" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{Binding Time}" FontFamily="{StaticResource UiFont}"
+                                               FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="{Binding CpuTemp}" FontFamily="{StaticResource UiFont}"
+                                               FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="2" Text="{Binding GpuTemp}" FontFamily="{StaticResource UiFont}"
+                                               FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="3" Text="{Binding CpuRpm}" FontFamily="{StaticResource UiFont}"
+                                               FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="4" Text="{Binding GpuRpm}" FontFamily="{StaticResource UiFont}"
+                                               FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="5" Text="{Binding CpuDuty}" FontFamily="{StaticResource UiFont}"
+                                               FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="6" Text="{Binding GpuDuty}" FontFamily="{StaticResource UiFont}"
+                                               FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <ctrl:SpacedText x:Name="EmptyText" Text="NO SAMPLES YET" Style="{StaticResource Label}"
+                                 HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,40,0,0" />
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

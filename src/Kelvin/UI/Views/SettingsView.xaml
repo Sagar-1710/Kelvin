@@ -1,0 +1,172 @@
+<UserControl x:Class="Kelvin.UI.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctrl="clr-namespace:Kelvin.UI.Controls"
+             xmlns:icons="clr-namespace:Kelvin.UI.Icons"
+             Background="Transparent">
+    <UserControl.Resources>
+        <Style x:Key="SettingRow" TargetType="Border">
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+            <Setter Property="Height" Value="46" />
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+        </Style>
+        <Style x:Key="HotkeyRow" TargetType="Border" BasedOn="{StaticResource SettingRow}">
+            <Setter Property="Height" Value="40" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="24,18,24,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <ctrl:SpacedText Text="SETTINGS" Style="{StaticResource LabelPrimary}" VerticalAlignment="Center" />
+            <TextBlock x:Name="StatusText" FontFamily="{StaticResource UiFont}" FontSize="10.5"
+                       Foreground="{StaticResource TextSecondaryBrush}" HorizontalAlignment="Right"
+                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="360" />
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" Margin="0,10,0,0" VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled" Focusable="False" Padding="0,0,6,0">
+            <StackPanel>
+                <Border Style="{StaticResource SettingRow}">
+                    <Grid>
+                        <ctrl:SpacedText Text="START WITH WINDOWS" Style="{StaticResource Label}" VerticalAlignment="Center" />
+                        <ToggleButton x:Name="StartWithWindowsToggle" Style="{StaticResource SwitchToggle}"
+                                      HorizontalAlignment="Right" VerticalAlignment="Center" Click="StartWithWindows_Click" />
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource SettingRow}">
+                    <Grid>
+                        <ctrl:SpacedText Text="START MINIMIZED" Style="{StaticResource Label}" VerticalAlignment="Center" />
+                        <ToggleButton x:Name="StartMinimizedToggle" Style="{StaticResource SwitchToggle}"
+                                      HorizontalAlignment="Right" VerticalAlignment="Center" Click="StartMinimized_Click" />
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource SettingRow}">
+                    <Grid>
+                        <ctrl:SpacedText Text="TEMPERATURE UNIT" Style="{StaticResource Label}" VerticalAlignment="Center" />
+                        <Border Style="{StaticResource SegmentGroup}" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton x:Name="CelsiusRadio" GroupName="TempUnit" Style="{StaticResource SegmentRadio}" Checked="Unit_Checked">
+                                    <ctrl:SpacedText Text="CELSIUS" FontSize="10" LetterSpacing="1.2"
+                                                     Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+                                </RadioButton>
+                                <RadioButton x:Name="FahrenheitRadio" GroupName="TempUnit" Style="{StaticResource SegmentRadio}" Checked="Unit_Checked">
+                                    <ctrl:SpacedText Text="FAHRENHEIT" FontSize="10" LetterSpacing="1.2"
+                                                     Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+                                </RadioButton>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource SettingRow}">
+                    <Grid>
+                        <ctrl:SpacedText Text="PANIC CPU" Style="{StaticResource Label}" VerticalAlignment="Center" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <TextBox x:Name="CpuPanicBox" Style="{StaticResource InputBox}" Width="64" Height="28"
+                                     TextAlignment="Right" LostFocus="Panic_LostFocus" KeyDown="Panic_KeyDown" />
+                            <TextBlock x:Name="CpuPanicUnit" Text="°C" FontFamily="{StaticResource UiFont}" FontSize="12"
+                                       Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="6,0,0,0" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource SettingRow}">
+                    <Grid>
+                        <ctrl:SpacedText Text="PANIC GPU" Style="{StaticResource Label}" VerticalAlignment="Center" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <TextBox x:Name="GpuPanicBox" Style="{StaticResource InputBox}" Width="64" Height="28"
+                                     TextAlignment="Right" LostFocus="Panic_LostFocus" KeyDown="Panic_KeyDown" />
+                            <TextBlock x:Name="GpuPanicUnit" Text="°C" FontFamily="{StaticResource UiFont}" FontSize="12"
+                                       Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="6,0,0,0" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource SettingRow}">
+                    <Grid>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <icons:IconView Kind="power" Width="20" Height="20" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                            <ctrl:SpacedText Text="ON EXIT" Style="{StaticResource Label}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                        </StackPanel>
+                        <Border Style="{StaticResource SegmentGroup}" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton x:Name="DefaultExitRadio" GroupName="ExitMode" Style="{StaticResource SegmentRadio}" Checked="Exit_Checked">
+                                    <ctrl:SpacedText Text="DEFAULT MODE" FontSize="10" LetterSpacing="1.2"
+                                                     Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+                                </RadioButton>
+                                <RadioButton x:Name="MaxExitRadio" GroupName="ExitMode" Style="{StaticResource SegmentRadio}" Checked="Exit_Checked">
+                                    <ctrl:SpacedText Text="FANS 100%" FontSize="10" LetterSpacing="1.2"
+                                                     Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" />
+                                </RadioButton>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <Grid Margin="0,10,0,4">
+                    <ctrl:SpacedText Text="FAN KEYS" Style="{StaticResource LabelPrimary}" FontSize="10" VerticalAlignment="Center" />
+                    <ctrl:SpacedText Text="ASSIGN KEY, THEN PRESS ANY KEY" Style="{StaticResource Label}" FontSize="9"
+                                     LetterSpacing="1.2" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                </Grid>
+
+                <Border Style="{StaticResource HotkeyRow}">
+                    <Grid>
+                        <ctrl:SpacedText Text="FAN SPEED UP (+10%)" Style="{StaticResource Label}" VerticalAlignment="Center" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <ctrl:SpacedText x:Name="HotkeyFanUpKey" Text="F1" Style="{StaticResource LabelPrimary}"
+                                             FontSize="10" LetterSpacing="1.2" VerticalAlignment="Center" Margin="0,0,12,0" />
+                            <Button x:Name="HotkeyFanUpButton" Content="ASSIGN KEY" Style="{StaticResource KelvinButton}"
+                                    Click="AssignFanUp_Click" Padding="10,4" FontSize="10" MinWidth="92" Height="26" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource HotkeyRow}">
+                    <Grid>
+                        <ctrl:SpacedText Text="FAN SPEED DOWN (-10%)" Style="{StaticResource Label}" VerticalAlignment="Center" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <ctrl:SpacedText x:Name="HotkeyFanDownKey" Text="F2" Style="{StaticResource LabelPrimary}"
+                                             FontSize="10" LetterSpacing="1.2" VerticalAlignment="Center" Margin="0,0,12,0" />
+                            <Button x:Name="HotkeyFanDownButton" Content="ASSIGN KEY" Style="{StaticResource KelvinButton}"
+                                    Click="AssignFanDown_Click" Padding="10,4" FontSize="10" MinWidth="92" Height="26" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource HotkeyRow}" BorderThickness="0">
+                    <Grid>
+                        <ctrl:SpacedText Text="CYCLE PROFILE" Style="{StaticResource Label}" VerticalAlignment="Center" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <ctrl:SpacedText x:Name="HotkeyCycleKey" Text="F3" Style="{StaticResource LabelPrimary}"
+                                             FontSize="10" LetterSpacing="1.2" VerticalAlignment="Center" Margin="0,0,12,0" />
+                            <Button x:Name="HotkeyCycleButton" Content="ASSIGN KEY" Style="{StaticResource KelvinButton}"
+                                    Click="AssignCycleProfile_Click" Padding="10,4" FontSize="10" MinWidth="92" Height="26" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Grid x:Name="HotkeyMessagePanel" Margin="0,8,0,4" Visibility="Collapsed">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="HotkeyMessageText" Grid.Column="0" FontFamily="{StaticResource UiFont}"
+                               FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}"
+                               TextWrapping="Wrap" VerticalAlignment="Center" />
+                    <Button x:Name="HotkeyConflictButton" Grid.Column="1" Content="DISABLE KEY"
+                            Style="{StaticResource KelvinButton}" Click="DisableConflict_Click"
+                            Padding="10,4" FontSize="10" Height="26" Margin="12,0,0,0"
+                            VerticalAlignment="Center" Visibility="Collapsed" />
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
