@@ -5,6 +5,7 @@
 bin/
 obj/
 artifacts/
+publish/
 
 # User-specific files
 *.rsuser

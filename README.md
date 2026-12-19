@@ -53,6 +53,16 @@ Files:
 - `artifacts/publish/Kelvin.exe`
 - `installer/Kelvin.iss`
 
+## Download
+
+Releases are at https://github.com/Sagar-1710/Kelvin/releases
+
+Windows SmartScreen may show an "unknown publisher" warning because the app is not code-signed. If that happens, click **More info**, then click **Run anyway**.
+
+This app is made for Alienware laptops. Fan control is used at your own risk. Behavior can differ on other models.
+
+Run the app as administrator. Hardware access needs it.
+
 ## Limitations
 
 This app is for Dell Alienware laptops only. It is not a general fan control tool for any Windows laptop.
