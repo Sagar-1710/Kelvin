@@ -15,9 +15,9 @@ Kelvin is a Windows app for controlling laptop fans. It is built with C# and WPF
 
 ## Hardware support
 
-Kelvin is made for Dell Alienware laptops.
+Kelvin is made for Dell Alienware laptops and Dell G series laptops.
 
-It talks to Alienware hardware through the same interfaces Alienware Command Center uses. On other laptops these interfaces are not available, so the app may not be able to read fan speeds or control fans.
+It talks to Alienware hardware through the same interfaces Alienware Command Center uses. It may work on some Dell G series laptops. It does not work on all Dell laptops. On other laptops these interfaces are not available, so the app may not be able to read fan speeds or control fans.
 
 ## Function keys
 
@@ -65,7 +65,7 @@ Run the app as administrator. Hardware access needs it.
 
 ## Limitations
 
-This app is for Dell Alienware laptops only. It is not a general fan control tool for any Windows laptop.
+This app is for Dell Alienware and Dell G series laptops only. It is not a general fan control tool for any Windows laptop.
 
 ## License
 
