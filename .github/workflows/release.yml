@@ -35,7 +35,11 @@ jobs:
           dotnet publish src/Kelvin/Kelvin.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -o $out
 
       - name: Zip publish
-        run: powershell -Command "Compress-Archive -Path publish/* -DestinationPath Kelvin.zip -Force"
+        run: |
+          $out = 'publish-output'
+          $zip = 'Kelvin.zip'
+          if (Test-Path $zip) { Remove-Item $zip -Force }
+          Compress-Archive -Path "$out/*" -DestinationPath $zip -Force
 
       - name: Compute tag
         id: tag
